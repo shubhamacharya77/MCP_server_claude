@@ -1,0 +1,6 @@
+uv
+fastmcp
+requests
+tavily
+dotenv
+feedparser
