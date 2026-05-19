@@ -1,48 +1,134 @@
-# AI News Paper (news-paper-mcp)
+AI News Paper (news-paper-mcp)
 
-Lightweight MCP that exposes three tools to collect recent technical news and research:
-- `web_search(request: str)` — top 5 web search results via Tavily.
-- `git_search()` — top GitHub repositories created in the last 7 days.
-- `arxiv(request: str)` — top 5 recent arXiv papers matching a query.
+AI News Paper is a lightweight MCP (Model Context Protocol) server built with FastMCP that provides tools for fetching the latest AI, technology, GitHub, and research updates.
 
-## Requirements
-- Python >= 3.12
-- Dependencies listed in `pyproject.toml` / `requirements.txt`
+It exposes simple tools for:
 
-## Setup
-1. Install dependencies:
-```bash
+Web search
+Trending GitHub repositories
+Recent arXiv research papers
+
+Features
+🔍 Search latest AI and tech news using Tavily
+⭐ Fetch trending GitHub repositories from the last 7 days
+📚 Search recent arXiv research papers
+⚡ Lightweight FastMCP-based server
+🔑 Environment-based API key configuration
+Project Structure
+news-paper-mcp/
+│
+├── main.py
+├── prompts.py
+├── requirements.txt
+├── pyproject.toml
+├── .env
+├── claude_config.json
+└── README.md
+Requirements
+Python >= 3.12
+Dependencies from requirements.txt or pyproject.toml
+Installation
+1. Clone the Repository
+git clone https://github.com/your-username/news-paper-mcp.git
+
+cd news-paper-mcp
+2. Install Dependencies
 python -m pip install -r requirements.txt
-```
-2. Add a `.env` file in the project root with your API keys. Example:
-```
+Environment Variables
+
+Create a .env file in the project root.
+
+Example:
+
 tavily=YOUR_TAVILY_API_KEY
-# optional for GitHub authenticated requests
+
+# Optional (recommended)
 GITHUB_TOKEN=YOUR_GITHUB_TOKEN
-```
-Note: `main.py` currently reads the Tavily key from the env variable named `tavily`.
 
-## Running
-Start the MCP server (the project includes a `claude_config.json` example command). Example command used by config:
-```bash
+Note:
+main.py currently reads the Tavily API key using the environment variable name:
+
+tavily
+Running the MCP Server
+Using FastMCP (Recommended)
 uv run --with fastmcp fastmcp run main.py
-```
-Or run directly with Python if you prefer:
-```bash
+Running Directly with Python
 python main.py
-```
+Available Tools
+1. web_search(request: str)
 
-## Tools Overview
-- `web_search(request)` — uses `tavily.TavilyClient` to fetch search results.
-- `git_search()` — calls GitHub search API (unauthenticated by default; may hit rate limits).
-- `arxiv(request)` — queries the arXiv API and parses results with `feedparser`.
+Searches the web using Tavily and returns the top 5 search results.
 
-## Notes & Suggestions
-- Consider standardizing env var names (e.g., `TAVILY_API_KEY`) and updating `main.py`.
-- Add error handling and retries for network requests.
-- Use a `GITHUB_TOKEN` (and read it in `git_search`) to avoid rate limits.
-- Populate this README further with examples or expected tool outputs as needed.
+Example
+web_search("latest AI news")
+Use Cases
+AI news
+Technology updates
+Market trends
+Research discovery
+2. git_search()
 
-## License
-Add your preferred license here.
+Fetches trending GitHub repositories created within the last 7 days.
 
+Features
+Trending repositories
+Recently created projects
+Open-source discovery
+Notes
+Uses GitHub Search API
+Unauthenticated requests may hit rate limits
+Using GITHUB_TOKEN is recommended
+3. arxiv(request: str)
+
+Searches recent arXiv research papers related to a query.
+
+Example
+arxiv("large language models")
+Features
+Recent papers
+AI/ML research
+Academic paper discovery
+Technologies Used
+FastMCP
+Tavily API
+GitHub Search API
+arXiv API
+Feedparser
+Python 3.12
+Example Claude Desktop Config
+
+Example claude_config.json:
+
+{
+  "AI News Paper": {
+    "command": "/Library/Frameworks/Python.framework/Versions/3.12/bin/uv",
+    "args": [
+      "run",
+      "--with",
+      "fastmcp",
+      "fastmcp",
+      "run",
+      "/Users/shubham/Desktop/News_paper_mcp/main.py"
+    ]
+  }
+}
+Future Improvements
+Better error handling
+Retry mechanisms for failed requests
+Structured response formatting
+Caching support
+Async request handling
+Better logging
+Docker support
+Web dashboard / UI
+Suggestions
+Standardize environment variable names:
+TAVILY_API_KEY
+
+instead of:
+
+tavily
+Add authentication support in GitHub requests
+Add pagination support for search results
+Improve prompt engineering for AI-generated newspaper layouts
+License
